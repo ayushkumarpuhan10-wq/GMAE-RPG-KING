@@ -1,0 +1,34 @@
+{
+  "name": "cyberlife-rpg:-ayush-edition",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.34.0",
+    "d3-geo": "^3.1.1",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.38.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-globe.gl": "^2.37.0",
+    "react-simple-maps": "^3.0.0",
+    "recharts": "^3.8.1",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/d3-geo": "^3.1.0",
+    "@types/node": "^22.14.0",
+    "@types/react-simple-maps": "^3.0.6",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.2.1",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

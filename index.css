@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cyber: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-cyber-text: var(--text-color);
+  --color-cyber-bg: var(--bg-color);
+  --color-cyber-glow: var(--glow);
+}
+
+:root {
+  --glow: var(--theme-color, #00f3ff);
+  --glow-rgb: 0, 243, 255;
+  --purple-glow: #bc13fe;
+  --purple-glow-rgb: 188, 19, 254;
+  --text-color: #ffffff;
+  --bg-color: #000000;
+}
+
+body {
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  transition: color 0.5s ease, background-color 0.5s ease;
+}
+
+/* Ensure common text elements respect the custom color if not specifically styled */
+p, span, div, h1, h2, h3, h4, h5, h6 {
+  transition: color 0.5s ease;
+}
+
+.custom-text {
+  color: var(--text-color);
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--glow);
+  border-radius: 10px;
+}
+.neon-text {
+  color: var(--glow);
+  text-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow);
+}
+
+.neon-border {
+  border-color: var(--glow);
+  box-shadow: 0 0 10px var(--glow), inset 0 0 10px var(--glow);
+}
+
+.neon-border:focus {
+  box-shadow: 0 0 20px var(--glow);
+  border-color: var(--glow);
+}
+
+/* Override blue theme colors with custom theme color */
+.text-blue-400:not(:hover), .text-blue-500:not(:hover) {
+  color: var(--theme-color, #00f3ff) !important;
+}
+.bg-blue-500:not(:hover) {
+  background-color: var(--theme-color, #00f3ff) !important;
+}
+.border-blue-500:not(:hover) {
+  border-color: var(--theme-color, #00f3ff) !important;
+}
+.ring-blue-500:not(:hover) {
+  --tw-ring-color: var(--theme-color, #00f3ff) !important;
+}
+.shadow-blue-500:not(:hover) {
+  --tw-shadow-color: var(--theme-color, #00f3ff) !important;
+}
+
+.hover\:text-blue-400:hover, .hover\:text-blue-500:hover {
+  color: var(--theme-color, #00f3ff) !important;
+}
+.hover\:bg-blue-500:hover {
+  background-color: var(--theme-color, #00f3ff) !important;
+}
+.hover\:border-blue-500:hover {
+  border-color: var(--theme-color, #00f3ff) !important;
+}
+
+.glitch-container:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.animate-glitch {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+}
+
+@keyframes scanning {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+.scanning-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--glow), transparent);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 100;
+  animation: scanning 8s linear infinite;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.1) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.cyber-card {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--glow-rgb), 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}

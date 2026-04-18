@@ -1,0 +1,9 @@
+{
+  "name": "Remix: CyberLife RPG: Ayush Edition",
+  "description": "A cyberpunk-themed life RPG for Ayush Kumar Puhan. Features task tracking, skill matrix, tactical recon with Google Maps, and Velvet—an advanced AI companion with image analysis and neural speech.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ]
+}
